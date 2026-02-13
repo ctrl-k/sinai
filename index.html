@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marine Life of Sharm El Sheikh | Scuba Diving Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --deep:#071224;--navy:#0d1f3c;--ocean:#143a6b;--cyan:#00d4ff;
+  --card-bg:rgba(255,255,255,0.06);--card-border:rgba(255,255,255,0.1);
+  --text:#e2e8f0;--text-dim:#94a3b8;--white:#fff;--radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--deep);color:var(--text);line-height:1.6;overflow-x:hidden}
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;bottom:-80px;background:radial-gradient(circle at 30% 30%,rgba(0,212,255,0.15),rgba(0,212,255,0.03));border-radius:50%;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:.6}100%{transform:translateY(-110vh) scale(.3);opacity:0}}
+
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;
+  background:linear-gradient(175deg,#030b1a 0%,#0a1e3d 30%,#0e3060 55%,#104577 70%,#1a6a8a 85%,#1f8fa0 100%);overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:120px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%23071224' d='M0,64L48,58.7C96,53,192,43,288,48C384,53,480,75,576,80C672,85,768,75,864,64C960,53,1056,43,1152,48C1248,53,1344,75,1392,85.3L1440,96L1440,120L0,120Z'/%3E%3C/svg%3E") no-repeat bottom/cover}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.25);border-radius:100px;padding:.5rem 1.2rem;font-size:.85rem;color:var(--cyan);margin-bottom:1.5rem;backdrop-filter:blur(8px)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);color:var(--white);line-height:1.15;margin-bottom:1rem;max-width:800px}
+.hero h1 span{background:linear-gradient(135deg,var(--cyan),#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,0.7);max-width:620px;margin-bottom:2.5rem;font-weight:300}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:center}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:2rem;font-weight:800;color:var(--cyan)}
+.hero-stat .label{font-size:.8rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:.1em}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,0.35);font-size:.75rem;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+.controls{position:sticky;top:0;z-index:100;background:rgba(7,18,36,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);padding:1rem 2rem}
+.controls-inner{max-width:1300px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;flex:1}
+.filter-btn{border:1px solid var(--card-border);background:transparent;color:var(--text-dim);padding:.5rem 1rem;border-radius:100px;cursor:pointer;font-size:.82rem;font-family:inherit;font-weight:500;transition:all .25s;white-space:nowrap}
+.filter-btn:hover{border-color:rgba(255,255,255,0.25);color:var(--white)}
+.filter-btn.active{background:var(--cyan);border-color:var(--cyan);color:var(--deep);font-weight:600}
+.filter-btn .count{margin-left:4px;opacity:.6;font-weight:400}
+.search-wrap{position:relative;width:260px}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text-dim);fill:none;stroke-width:2}
+.search-wrap input{width:100%;padding:.55rem .8rem .55rem 36px;border:1px solid var(--card-border);background:rgba(255,255,255,0.05);color:var(--white);border-radius:100px;font-family:inherit;font-size:.85rem;outline:none;transition:border-color .25s}
+.search-wrap input::placeholder{color:var(--text-dim)}
+.search-wrap input:focus{border-color:var(--cyan)}
+.result-count{font-size:.8rem;color:var(--text-dim);min-width:max-content}
+
+.main{max-width:1340px;margin:0 auto;padding:3rem 2rem 2rem}
+.section-heading{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:.4rem}
+.section-sub{color:var(--text-dim);font-size:.95rem;margin-bottom:2rem;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;animation:fadeUp .5s ease both}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.4);border-color:rgba(255,255,255,0.18)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.card-visual{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,0.08),transparent 60%)}
+.card-visual::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 30%,rgba(0,0,0,0.15));pointer-events:none;z-index:1}
+.card-emoji{font-size:4.5rem;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.3));z-index:2;animation:float 4s ease-in-out infinite;line-height:1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .4s}
+.card:hover .card-img{transform:scale(1.05)}
+.card-visual.has-img .card-emoji{display:none}
+.card-visual.has-img::after{background:linear-gradient(to top,rgba(0,0,0,0.3),transparent 60%);z-index:1}
+.card-body{padding:1.1rem 1.3rem 1.3rem}
+.card-cat{display:inline-block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .65rem;border-radius:100px;margin-bottom:.5rem}
+.card h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.1rem}
+.card .sci{font-size:.78rem;color:var(--text-dim);font-style:italic;margin-bottom:.5rem}
+.card .desc{font-size:.82rem;color:var(--text-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.card .card-footer{display:flex;gap:1rem;margin-top:.7rem;font-size:.72rem;color:var(--text-dim)}
+.card .card-footer span{display:flex;align-items:center;gap:.3rem}
+.no-results{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--text-dim)}
+.no-results .big-emoji{font-size:4rem;margin-bottom:1rem}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:1.5rem;opacity:0;transition:opacity .3s}
+.modal-overlay.open{display:flex;opacity:1}
+.modal{background:var(--navy);border:1px solid var(--card-border);border-radius:var(--radius);max-width:720px;width:100%;max-height:88vh;overflow-y:auto;position:relative;transform:translateY(20px);transition:transform .35s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal::-webkit-scrollbar{width:6px}.modal::-webkit-scrollbar-track{background:transparent}.modal::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
+.modal-hero{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.modal-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,0.1),transparent 60%)}
+.modal-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.modal-hero.has-img .modal-emoji{display:none}
+.modal-hero.has-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--navy) 2%,rgba(13,31,60,0.4) 50%,transparent);z-index:1;pointer-events:none}
+.modal-hero.has-img{height:300px}
+.modal-emoji{font-size:5.5rem;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.35));z-index:2}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,0.45);color:var(--white);font-size:1.2rem;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:background .2s}
+.modal-close:hover{background:rgba(0,0,0,0.7)}
+.modal-content{padding:1.8rem}
+.modal-cat{display:inline-block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:.25rem .7rem;border-radius:100px;margin-bottom:.7rem}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--white);margin-bottom:.2rem}
+.modal .sci{font-size:.95rem;color:var(--text-dim);font-style:italic;margin-bottom:1rem}
+.modal .description{font-size:.92rem;line-height:1.7;color:var(--text);margin-bottom:1.4rem}
+.modal-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-bottom:1.4rem}
+.stat-box{background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:var(--radius-sm);padding:.9rem}
+.stat-box .stat-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:.25rem}
+.stat-box .stat-value{font-size:.9rem;font-weight:600;color:var(--white)}
+.modal h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.7rem;margin-top:1.3rem}
+.facts-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.facts-list li{display:flex;gap:.6rem;font-size:.87rem;color:var(--text);line-height:1.5}
+.facts-list li::before{content:'';min-width:6px;height:6px;border-radius:50%;margin-top:8px;background:var(--cyan)}
+.dive-sites-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.dive-tag{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);color:var(--cyan);padding:.25rem .7rem;border-radius:100px;font-size:.78rem;font-weight:500}
+
+/* MAP */
+.map-section{max-width:1340px;margin:0 auto;padding:2rem 2rem 3rem}
+.map-container{position:relative;background:linear-gradient(135deg,#060e1f,#0a1a35);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;margin-top:1rem}
+.dive-map{width:100%;height:auto;display:block}
+.map-land{fill:#1a2a44;stroke:#2a3f5f;stroke-width:1}
+.map-reef{fill:rgba(0,212,255,0.08);stroke:rgba(0,212,255,0.15);stroke-width:1}
+.map-label{fill:rgba(255,255,255,0.18);font-size:13px;font-family:'Inter',sans-serif;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.map-label-sm{fill:rgba(255,255,255,0.12);font-size:9px;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.map-marker{cursor:pointer;transition:transform .2s}
+.map-marker:hover{transform:scale(1.3)}
+.map-marker circle.glow{fill:rgba(0,212,255,0.25);animation:pulse 2s ease-in-out infinite}
+.map-marker circle.dot{fill:var(--cyan);stroke:#fff;stroke-width:1.5}
+.map-marker text{fill:var(--white);font-size:9px;font-family:'Inter',sans-serif;font-weight:600;pointer-events:none}
+@keyframes pulse{0%,100%{r:14;opacity:.4}50%{r:20;opacity:.15}}
+
+/* SITE PANEL */
+.site-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;display:none;opacity:0;transition:opacity .3s}
+.site-overlay.open{display:block;opacity:1}
+.site-panel{position:fixed;top:0;right:0;width:min(520px,90vw);height:100vh;background:var(--navy);border-left:1px solid var(--card-border);z-index:1001;transform:translateX(100%);transition:transform .35s ease;overflow-y:auto;display:none}
+.site-panel.open{display:block;transform:translateX(0)}
+.site-panel::-webkit-scrollbar{width:6px}.site-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
+.sp-hero{height:200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.sp-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--navy),rgba(13,31,60,0.3) 60%,transparent)}
+.sp-hero .sp-icon{font-size:3.5rem;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4))}
+.sp-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,0.45);color:var(--white);font-size:1.2rem;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
+.sp-body{padding:1.5rem}
+.sp-body h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:.3rem}
+.sp-type{font-size:.72rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:.8rem}
+.sp-body p{font-size:.9rem;color:var(--text-dim);line-height:1.6;margin-bottom:1.2rem}
+.sp-info{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem}
+.sp-info .sp-tag{background:rgba(255,255,255,0.06);border:1px solid var(--card-border);border-radius:var(--radius-sm);padding:.5rem .8rem;font-size:.8rem;color:var(--text)}
+.sp-info .sp-tag strong{color:var(--white);display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem;font-weight:600;color:var(--text-dim)}
+.sp-highlights{list-style:none;margin-bottom:1.5rem}
+.sp-highlights li{padding:.4rem 0;font-size:.87rem;color:var(--text);border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:.5rem}
+.sp-highlights li::before{content:'→';color:var(--cyan);font-weight:700}
+.sp-creatures-title{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.8rem}
+.sp-creatures{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:.6rem}
+.sp-creature{background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;transition:border-color .2s}
+.sp-creature:hover{border-color:rgba(0,212,255,0.4)}
+.sp-creature-thumb{width:100%;height:70px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.03);overflow:hidden}
+.sp-creature-thumb img{width:100%;height:100%;object-fit:cover}
+.sp-creature-emoji{font-size:1.8rem;line-height:1}
+.sp-creature .sp-cname{padding:.35rem .5rem;font-size:.68rem;color:var(--text);text-align:center;line-height:1.2}
+
+/* DIVE CARDS */
+.dive-section{max-width:1340px;margin:0 auto;padding:0 2rem 4rem}
+.dive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.2rem}
+.dive-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .25s,box-shadow .3s;cursor:pointer}
+.dive-card:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.dive-card-hero{height:140px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0c4a6e,#0284c7,#38bdf8);position:relative;overflow:hidden}
+.dive-card-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(7,18,36,0.4),transparent 60%)}
+.dive-card-icon{font-size:2.5rem;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.3))}
+.dive-card-body{padding:1.1rem 1.3rem 1.3rem}
+.dive-card h3{color:var(--white);font-size:1rem;margin-bottom:.2rem;display:flex;align-items:center;gap:.5rem}
+.dive-card .dive-type{font-size:.72rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:.5rem;display:block}
+.dive-card p{font-size:.83rem;color:var(--text-dim);line-height:1.5;margin-bottom:.7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dive-card .dive-info{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.75rem;color:var(--text-dim)}
+.dive-card .dive-info span{display:flex;align-items:center;gap:.3rem}
+
+.cat-corals{background:rgba(255,107,107,0.15);color:#FF6B6B;border:1px solid rgba(255,107,107,0.25)}
+.cat-reef-fish{background:rgba(0,212,255,0.12);color:#00D4FF;border:1px solid rgba(0,212,255,0.2)}
+.cat-sharks{background:rgba(74,111,165,0.2);color:#7BA2D4;border:1px solid rgba(74,111,165,0.3)}
+.cat-eels{background:rgba(139,92,246,0.15);color:#A78BFA;border:1px solid rgba(139,92,246,0.25)}
+.cat-invertebrates{background:rgba(236,72,153,0.12);color:#F472B6;border:1px solid rgba(236,72,153,0.2)}
+.cat-turtles{background:rgba(16,185,129,0.12);color:#34D399;border:1px solid rgba(16,185,129,0.2)}
+
+footer{text-align:center;padding:2rem;border-top:1px solid var(--card-border);color:var(--text-dim);font-size:.8rem}
+@media(max-width:768px){
+  .controls-inner{flex-direction:column;align-items:stretch}.search-wrap{width:100%}
+  .grid{grid-template-columns:1fr}.hero-stats{gap:1.5rem}.modal-content{padding:1.3rem}
+  .modal-stats{grid-template-columns:1fr 1fr}.dive-grid{grid-template-columns:1fr}
+  .controls{padding:.8rem 1rem}.site-panel{width:100vw}
+}
+@media(max-width:480px){.hero h1{font-size:2rem}.filters{gap:.3rem}.filter-btn{padding:.35rem .6rem;font-size:.73rem}}
+</style>
+</head>
+<body>
+<div class="bubbles" id="bubbles"></div>
+
+<section class="hero">
+  <div class="hero-badge">Scuba Diving Guide</div>
+  <h1>Marine Life of <span>Sharm El Sheikh</span></h1>
+  <p>Explore the extraordinary underwater world of the Red Sea &mdash; over 50 species of corals, fish, sharks, and more await beneath the waves.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="speciesCount">0</div><div class="label">Species</div></div>
+    <div class="hero-stat"><div class="num">6</div><div class="label">Categories</div></div>
+    <div class="hero-stat"><div class="num">12</div><div class="label">Dive Sites</div></div>
+    <div class="hero-stat"><div class="num">22&ndash;28&deg;C</div><div class="label">Water Temp</div></div>
+  </div>
+  <div class="scroll-hint">Scroll to explore<br><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+</section>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="filters" id="filters"></div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Search species..." autocomplete="off">
+    </div>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+</div>
+
+<main class="main">
+  <h2 class="section-heading">Species Guide</h2>
+  <p class="section-sub">Click any card for detailed information, interesting facts, and the best dive sites for encounters.</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="map-section">
+  <h2 class="section-heading">Dive Site Map</h2>
+  <p class="section-sub">Click any marker on the map to explore dive site details, conditions, and the marine life you can expect to see there.</p>
+  <div class="map-container">
+    <svg viewBox="0 0 800 500" class="dive-map" id="diveMap">
+      <defs>
+        <radialGradient id="waterGrad" cx="60%" cy="70%"><stop offset="0%" stop-color="#0f2847"/><stop offset="100%" stop-color="#060e1f"/></radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="800" height="500" fill="url(#waterGrad)"/>
+      <path class="map-land" d="M0,0 L0,80 C40,85 90,100 140,120 C190,145 230,185 270,240 C300,280 325,330 345,380 C358,415 372,445 390,468 C398,478 408,478 418,468 C435,445 455,405 480,365 C505,320 535,280 570,245 C600,215 635,190 670,168 C710,145 745,128 790,108 L800,104 L800,0Z"/>
+      <ellipse class="map-reef" cx="700" cy="150" rx="35" ry="18" opacity=".5"/>
+      <text class="map-label" x="180" y="65">Sinai Peninsula</text>
+      <text class="map-label" x="550" y="480">Red Sea</text>
+      <text class="map-label-sm" x="150" y="350">Gulf of Suez</text>
+      <text class="map-label-sm" x="630" y="320">Gulf of Aqaba</text>
+      <text class="map-label-sm" x="660" y="115" style="fill:rgba(0,212,255,0.2)">Strait of Tiran</text>
+    </svg>
+  </div>
+</section>
+
+<section class="dive-section">
+  <h2 class="section-heading">All Dive Sites</h2>
+  <p class="section-sub">Sharm El Sheikh sits at the southern tip of the Sinai Peninsula where the Gulf of Suez meets the Gulf of Aqaba.</p>
+  <div class="dive-grid" id="diveGrid"></div>
+</section>
+
+<footer><p>Sharm El Sheikh Marine Life Guide &mdash; Visibility often exceeds 30 m year-round. Images courtesy Wikimedia Commons.</p></footer>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modal"></div></div>
+<div class="site-overlay" id="siteOverlay"></div>
+<div class="site-panel" id="sitePanel"></div>
+
+<script src="creatures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
